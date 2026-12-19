@@ -3,7 +3,7 @@ name: shopify-engineering-master
 description: Build, edit, review, test and fix anything on Shopify. Covers Liquid themes (sections, theme blocks, snippets, JSON templates, settings, theme design and UX), full store reviews with a merchant interview and parallel specialist agents, UI/UX testing across phones, tablets and desktops, Admin audits of settings, payments, favicon, logo, products and collections, SEO, AEO, GEO, agents.md and llms.txt, structured data, accessibility, Core Web Vitals, CRO, metafields, theme app extensions, Functions, checkout and customer account extensions, Hydrogen, GraphQL and Shopify CLI. Use for any .liquid file, theme JSON, shopify.app.toml or shopify.extension.toml, Shopify GraphQL, or a request to audit, test, improve or redesign a Shopify store, even when Shopify isn't named.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: burhanuddinpetiwala
   repository: https://github.com/burhanuddinpetiwala/shopify-engineering-master
   verified-against: shopify.dev, December 2026 (API 2026-10)
@@ -60,8 +60,8 @@ Topic files for theme work (load only the ones the task needs):
 
 For store-level work, follow `references/store-review-workflow.md`:
 
-1. **Interview** the merchant about goals, customers, brand and constraints (`references/discovery-interview.md`). Use the host's structured question tool when it has one. Save the answers as `store-brief.md`.
-2. **Connect and baseline:** Admin data through a Shopify MCP connector or `shopify store auth` + `shopify store execute` (read-only), plus the two storefront scripts.
+1. **Connect and learn the store first:** Admin data through a Shopify MCP connector or `shopify store auth` + `shopify store execute` (read-only), plus the storefront. Build the Store profile (name, logo, brand, contact, markets, policies, products, collections, prices, best sellers, theme, apps, proof) **without asking the merchant anything the store can tell you**.
+2. **Ask only the gaps** (`references/discovery-interview.md`): goals, target customer, scope, constraints, references, proof they don't publish, and anything the data leaves ambiguous, as options built from their own data. Use the host's structured question tool when it has one. Save profile and answers as `store-brief.md`, then baseline with the two storefront scripts.
 3. **Run six specialist agents in parallel**, each with its own brief in `references/agent-briefs/`: store settings, catalog, device UI, customer journey and CRO, SEO/AEO/GEO, accessibility and performance. In Claude Code with this plugin they are installed as `shopify-engineering-master:<agent>` agents; elsewhere, start one subagent per brief or run them in sequence.
 4. **Merge** into one prioritized plan tied to the merchant's goal, and ask which fixes to make.
 5. **Fix on a duplicate theme only** (`agent-briefs/theme-fixer.md`), re-testing every fix; never publish without a clear yes.

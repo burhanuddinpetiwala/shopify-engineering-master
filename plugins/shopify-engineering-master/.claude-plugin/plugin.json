@@ -1,6 +1,6 @@
 {
   "name": "shopify-engineering-master",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Shopify engineering and store-review toolkit: one master skill (Liquid themes, design, SEO, AEO, GEO, accessibility, performance, CRO, apps, Functions, extensions, Hydrogen), seven specialist agents that interview, audit, test across devices and fix on a draft theme, three commands (/store-review, /ux-test, /seo-audit), and scripts for device testing, site crawling, Theme Check and JSON template validation.",
   "author": {
     "name": "burhanuddinpetiwala",

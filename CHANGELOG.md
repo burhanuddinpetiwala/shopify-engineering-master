@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 (2026-12-19)
+
+- **Store first, questions second.** Discovery now builds a Store profile from the Shopify connection and the storefront before any question: name, description, contact, location, domain, plan, markets, languages, policies, wallets, product types, vendors, collections, price range, best sellers and device split (ShopifyQL, with `read_reports`), logo, favicon, brand colours and fonts, social links, theme, app embeds, reviews and proof. The agent shows that profile for one-line correction and then asks only what the data cannot answer (goals, target customer, scope, constraints, references, unpublished proof, and anything ambiguous), with options built from the store's own data.
+- Store brief lines are tagged by source (`[store]`, `[site]`, `[analytics]`, `[merchant]`, `[assumed]`).
+- Audit agents no longer question the merchant; they list anything only the merchant can answer under "Questions for the merchant" for the lead agent.
+- New verified Query 0 (store profile) and ShopifyQL examples in `store-audit-admin.md`; `read_reports` added to the CLI scopes.
+
 ## 2.0.0 (2026-12-19)
 
 Store reviews, device testing and AI visibility.

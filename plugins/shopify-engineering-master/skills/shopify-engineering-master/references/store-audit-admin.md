@@ -7,7 +7,7 @@ What to read from the store's Admin and what "good" looks like. Everything here 
 1. **Shopify MCP connector** with a GraphQL query tool (for example the claude.ai Shopify connector, which validates every query against its pinned Admin schema before running it).
 2. **Shopify CLI 3.x store commands.** Authenticate once with the scopes the audit needs, then run queries. `store execute` blocks mutations unless `--allow-mutations` is passed.
    ```bash
-   shopify store auth --store <shop>.myshopify.com --scopes read_products,read_inventory,read_content,read_online_store_pages,read_themes,read_online_store_navigation,read_markets,read_locales,read_legal_policies,read_files --json
+   shopify store auth --store <shop>.myshopify.com --scopes read_products,read_inventory,read_content,read_online_store_pages,read_themes,read_online_store_navigation,read_markets,read_locales,read_legal_policies,read_files,read_reports --json
    shopify store execute --store <shop>.myshopify.com --query-file store-settings.graphql --json --output-file audit/store-settings.json
    ```
    Payments account details need `read_shopify_payments_accounts`; without it, `shopifyPaymentsAccount` returns an access-denied error. Note that in the report instead of guessing.
@@ -18,6 +18,33 @@ What to read from the store's Admin and what "good" looks like. Everything here 
 Admin fields are deprecated and replaced every quarter, and a connector may be pinned to a newer version than the docs you remember. Fields that changed recently include `Shop.billingAddress` (now `shopAddress`), `ProductVariant.barcode` (now `barcodes`), `Collection.ruleSet` (now `sources`) and the store `brand` object, which exists in the **Storefront** API but not on the Admin `Shop` type. When a query is rejected, read the error, look the field up (schema tool, or `https://shopify.dev/docs/api/admin-graphql/latest/objects/<Type>.md`), fix only that field and re-run. The queries below ran without errors against a live store's Admin API in December 2026.
 
 Counts such as `productsCount` and `urlRedirectsCount` stop at 10,000 unless you pass `limit: null`.
+
+## Query 0: store profile (for discovery, before any question to the merchant)
+
+```graphql
+query StoreProfile {
+  shop {
+    name description url myshopifyDomain contactEmail currencyCode
+    shopAddress { city provinceCode countryCodeV2 }
+    primaryDomain { host }
+    plan { publicDisplayName }
+  }
+  productTypes(first: 100) { nodes }
+  productVendors(first: 100) { nodes }
+  collections(first: 100, sortKey: TITLE) { nodes { title handle productsCount { count } } }
+  blogs(first: 10) { nodes { title handle articlesCount { count } } }
+  pages(first: 50) { nodes { title handle isPublished } }
+}
+```
+
+With `read_reports`, ShopifyQL answers best sellers and device split without asking:
+
+```graphql
+query { shopifyqlQuery(query: """FROM sales SHOW net_sales, orders GROUP BY product_title SINCE -90d UNTIL today ORDER BY net_sales DESC LIMIT 20""") { tableData { columns { name } rows } parseErrors } }
+query { shopifyqlQuery(query: """FROM sessions SHOW sessions GROUP BY session_device_type SINCE -30d UNTIL today ORDER BY sessions DESC""") { tableData { columns { name } rows } parseErrors } }
+```
+
+If `parseErrors` is not empty, fix the ShopifyQL and re-run.
 
 ## Query 1: store settings
 
