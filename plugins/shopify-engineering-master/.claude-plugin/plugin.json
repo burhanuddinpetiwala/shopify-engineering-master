@@ -1,0 +1,10 @@
+{
+  "name": "shopify-engineering-master",
+  "version": "1.0.0",
+  "description": "One master skill for Shopify engineering: Liquid themes, theme blocks and JSON templates, theme design, SEO and structured data, accessibility, Core Web Vitals, CRO, metafields, theme app extensions, Functions, checkout and customer account extensions, Hydrogen, GraphQL APIs and Shopify CLI. Ships a Theme Check runner and a JSON template validator.",
+  "author": { "name": "burhanuddinpetiwala", "url": "https://github.com/burhanuddinpetiwala" },
+  "homepage": "https://github.com/burhanuddinpetiwala/shopify-engineering-master",
+  "repository": "https://github.com/burhanuddinpetiwala/shopify-engineering-master",
+  "license": "MIT",
+  "keywords": ["shopify", "liquid", "theme", "seo", "accessibility", "performance", "hydrogen", "shopify-functions", "checkout-extensions", "metafields"]
+}

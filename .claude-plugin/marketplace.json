@@ -1,0 +1,14 @@
+{
+  "name": "shopify-engineering-master",
+  "description": "Shopify engineering skills: themes, Liquid, design, SEO, accessibility, performance, apps, Functions, extensions and Hydrogen.",
+  "owner": { "name": "burhanuddinpetiwala", "url": "https://github.com/burhanuddinpetiwala" },
+  "plugins": [
+    {
+      "name": "shopify-engineering-master",
+      "source": "./plugins/shopify-engineering-master",
+      "description": "Build, edit, review and audit anything on Shopify, verified against shopify.dev (API 2026-10).",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}

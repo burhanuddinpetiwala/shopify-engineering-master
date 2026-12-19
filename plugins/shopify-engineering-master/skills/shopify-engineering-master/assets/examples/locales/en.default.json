@@ -1,0 +1,25 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "meta": {
+      "tagged_with": "tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    }
+  },
+  "products": {
+    "sold_out": "Sold out",
+    "price": {
+      "sale_price": "Sale price",
+      "regular_price": "Regular price",
+      "unit_price": "Unit price"
+    }
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "View all",
+      "empty": "This collection has no products yet."
+    }
+  }
+}

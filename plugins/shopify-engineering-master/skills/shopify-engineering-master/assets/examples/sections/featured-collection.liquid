@@ -1,0 +1,103 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+-%}
+
+<section class="featured-collection color-{{ section.settings.color_scheme }}">
+  <div class="featured-collection__inner page-width">
+    <div class="featured-collection__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="featured-collection__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if collection != blank -%}
+        <a class="featured-collection__link" href="{{ collection.url }}">
+          {{- 'sections.featured_collection.view_all' | t -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="featured-collection__grid" role="list">
+      {%- if collection != blank -%}
+        {%- for product in collection.products limit: products_to_show -%}
+          <li>
+            {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw', eager: eager %}
+          </li>
+        {%- else -%}
+          <li class="featured-collection__empty">{{ 'sections.featured_collection.empty' | t }}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li class="featured-collection__placeholder">
+            {{ 'product-1' | placeholder_svg_tag: 'featured-collection__placeholder-svg' }}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .featured-collection__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .featured-collection__grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    .featured-collection__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Best sellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [{ "name": "t:sections.featured_collection.name" }]
+}
+{% endschema %}

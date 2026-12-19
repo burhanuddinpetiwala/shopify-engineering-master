@@ -1,0 +1,36 @@
+{% doc %}
+  Renders a variant's price, with the compare-at price and accessible labels when it is on sale.
+
+  @param {object} variant - The variant whose price to show
+  @param {boolean} [show_unit_price] - Show the unit price when the variant has one
+
+  @example
+  {% render 'price', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- liquid
+  assign on_sale = false
+  if variant.compare_at_price > variant.price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %}">
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.price.sale_price' | t }}</span>
+    <span class="price__current">{{ variant.price | money }}</span>
+    <span class="visually-hidden">{{ 'products.price.regular_price' | t }}</span>
+    <s class="price__compare">{{ variant.compare_at_price | money }}</s>
+  {%- else -%}
+    <span class="price__current">{{ variant.price | money }}</span>
+  {%- endif -%}
+
+  {%- if show_unit_price and variant.unit_price_measurement -%}
+    <span class="price__unit">
+      <span class="visually-hidden">{{ 'products.price.unit_price' | t }}</span>
+      {{- variant.unit_price | money -}}
+      /
+      {{- variant.unit_price_measurement.reference_unit -}}
+    </span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "features": {
+      "type": "feature-row",
+      "settings": { "heading": "Why shop with us", "columns": 3, "padding_block": 48 },
+      "blocks": {
+        "feature_shipping": { "type": "feature", "settings": { "heading": "Free shipping", "alignment": "center" } },
+        "feature_returns": { "type": "feature", "settings": { "heading": "30-day returns", "alignment": "center" } },
+        "feature_checkout": { "type": "feature", "settings": { "heading": "Secure checkout", "alignment": "center" } }
+      },
+      "block_order": ["feature_shipping", "feature_returns", "feature_checkout"]
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": { "heading": "Best sellers", "products_to_show": 4 }
+    }
+  },
+  "order": ["features", "best_sellers"]
+}

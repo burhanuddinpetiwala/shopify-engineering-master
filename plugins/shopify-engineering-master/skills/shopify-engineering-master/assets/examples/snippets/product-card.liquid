@@ -1,0 +1,45 @@
+{% doc %}
+  Renders a product card with one link to the product, a responsive image, the title and the price.
+
+  @param {object} product - The product to render
+  @param {string} [sizes] - The sizes attribute for the image, matching the grid it sits in
+  @param {boolean} [eager] - Load the image eagerly (use for cards in the first viewport)
+
+  @example
+  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+{% enddoc %}
+
+{%- liquid
+  assign image = product.featured_media.preview_image
+  assign variant = product.selected_or_first_available_variant
+  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign image_loading = 'lazy'
+  if eager
+    assign image_loading = 'eager'
+  endif
+-%}
+
+<article class="product-card">
+  <a class="product-card__link" href="{{ product.url }}">
+    <div class="product-card__media">
+      {%- if image -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '300, 450, 600, 900, 1200',
+            sizes: image_sizes,
+            loading: image_loading,
+            alt: image.alt
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+      {%- endif -%}
+    </div>
+    <h3 class="product-card__title">{{ product.title }}</h3>
+  </a>
+  {% render 'price', variant: variant, show_unit_price: true %}
+  {%- unless product.available -%}
+    <p class="product-card__badge">{{ 'products.sold_out' | t }}</p>
+  {%- endunless -%}
+</article>

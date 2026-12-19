@@ -1,0 +1,88 @@
+<section
+  class="feature-row color-{{ section.settings.color_scheme }}"
+  style="--feature-row-columns: {{ section.settings.columns }}; --feature-row-padding-block: {{ section.settings.padding_block }}px;"
+>
+  <div class="feature-row__inner page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="feature-row__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="feature-row__grid">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .feature-row {
+    padding-block: var(--feature-row-padding-block);
+  }
+
+  .feature-row__heading {
+    margin-block-end: 1.5rem;
+    text-align: center;
+  }
+
+  .feature-row__grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media screen and (min-width: 750px) {
+    .feature-row__grid {
+      grid-template-columns: repeat(var(--feature-row-columns), minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.feature_row.name",
+  "tag": "section",
+  "class": "section-feature-row",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Why shop with us"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "label": "t:labels.padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "t:sections.feature_row.name",
+      "blocks": [
+        { "type": "feature", "settings": { "heading": "Free shipping" } },
+        { "type": "feature", "settings": { "heading": "30-day returns" } },
+        { "type": "feature", "settings": { "heading": "Secure checkout" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

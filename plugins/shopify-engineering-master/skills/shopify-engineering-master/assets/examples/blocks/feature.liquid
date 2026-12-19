@@ -1,0 +1,77 @@
+{% doc %}
+  Renders a single feature: an optional icon, a heading and supporting text.
+
+  @example
+  {% content_for 'block', type: 'feature', id: 'feature' %}
+{% enddoc %}
+
+<div class="feature feature--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.icon != blank -%}
+    {{
+      block.settings.icon
+      | image_url: width: 192
+      | image_tag: class: 'feature__icon', widths: '96, 192', sizes: '48px', loading: 'lazy', alt: ''
+    }}
+  {%- endif -%}
+  {%- if block.settings.heading != blank -%}
+    <h3 class="feature__heading">{{ block.settings.heading }}</h3>
+  {%- endif -%}
+  {%- if block.settings.text != blank -%}
+    <div class="feature__text rte">{{ block.settings.text }}</div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .feature {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .feature--center {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .feature--right {
+    justify-items: end;
+    text-align: end;
+  }
+
+  .feature__icon {
+    width: 48px;
+    height: auto;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.feature.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "t:labels.icon"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Free returns"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Return anything within 30 days of delivery.</p>"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "default": "left"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.feature.name" }]
+}
+{% endschema %}

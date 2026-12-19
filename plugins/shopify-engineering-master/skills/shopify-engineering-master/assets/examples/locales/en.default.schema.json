@@ -1,0 +1,20 @@
+{
+  "labels": {
+    "alignment": "Alignment",
+    "collection": "Collection",
+    "color_scheme": "Color scheme",
+    "columns": "Columns",
+    "heading": "Heading",
+    "icon": "Icon",
+    "padding": "Vertical padding",
+    "products_to_show": "Products to show",
+    "text": "Text"
+  },
+  "sections": {
+    "feature_row": { "name": "Feature row" },
+    "featured_collection": { "name": "Featured collection" }
+  },
+  "blocks": {
+    "feature": { "name": "Feature" }
+  }
+}
