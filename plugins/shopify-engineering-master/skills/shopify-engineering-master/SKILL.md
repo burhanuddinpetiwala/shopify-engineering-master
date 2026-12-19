@@ -1,9 +1,9 @@
 ---
 name: shopify-engineering-master
-description: Build, edit, review and audit anything on Shopify. Covers Liquid themes (sections, theme blocks, snippets, JSON templates, settings schema, theme design and UX), theme SEO and structured data, accessibility, Core Web Vitals, CRO, metafields and metaobjects, theme app extensions, Shopify Functions, checkout and customer account UI extensions, Hydrogen and headless storefronts, Storefront, Admin and Customer Account GraphQL, and Shopify CLI. Use for any .liquid file, theme JSON, shopify.app.toml or shopify.extension.toml, Shopify GraphQL, or a Shopify store audit, even when Shopify isn't named.
+description: Build, edit, review, test and fix anything on Shopify. Covers Liquid themes (sections, theme blocks, snippets, JSON templates, settings, theme design and UX), full store reviews with a merchant interview and parallel specialist agents, UI/UX testing across phones, tablets and desktops, Admin audits of settings, payments, favicon, logo, products and collections, SEO, AEO, GEO, agents.md and llms.txt, structured data, accessibility, Core Web Vitals, CRO, metafields, theme app extensions, Functions, checkout and customer account extensions, Hydrogen, GraphQL and Shopify CLI. Use for any .liquid file, theme JSON, shopify.app.toml or shopify.extension.toml, Shopify GraphQL, or a request to audit, test, improve or redesign a Shopify store, even when Shopify isn't named.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   author: burhanuddinpetiwala
   repository: https://github.com/burhanuddinpetiwala/shopify-engineering-master
   verified-against: shopify.dev, December 2026 (API 2026-10)
@@ -33,7 +33,11 @@ Read the project before writing anything. Look for these markers:
 | `shopify.extension.toml` with `purchase.checkout.*`, `purchase.thank-you.*` or `customer-account.*` targets | Checkout or customer account UI extension | `references/checkout-and-customer-account-extensions.md` |
 | `@shopify/hydrogen` or `@shopify/hydrogen-react` in `package.json`, or a request for a headless storefront | Hydrogen / headless | `references/hydrogen-and-headless.md` |
 | Metafields, metaobjects, dynamic sources, `$app` namespaces | Custom data | `references/custom-data.md` |
-| A request to audit a live store or a URL | Audit | `references/audits.md` plus the matching topic files |
+| A request to review, improve, redesign or launch a store, or to "make it better" | Full store review | `references/store-review-workflow.md` (interview, parallel agents, plan, fix loop) |
+| A request to test a store or theme on devices or screen sizes | UI/UX testing | `references/ux-device-testing.md` |
+| A request to check store settings, payments, favicon, logo, products or collections | Admin audit | `references/store-audit-admin.md` |
+| SEO, AEO, GEO, AI search, `agents.md`, `llms.txt`, robots, sitemaps | Search and AI visibility | `references/seo-and-structured-data.md`, `references/aeo-geo-and-agentic-commerce.md` |
+| A quick audit of a live store or a URL | Audit | `references/audits.md` plus the matching topic files |
 
 Topic files for theme work (load only the ones the task needs):
 
@@ -51,6 +55,26 @@ Topic files for theme work (load only the ones the task needs):
 | Reviewing someone's code, especially AI-written Liquid | `references/code-review.md` |
 | Shopify CLI for themes, environments, CI, deploys | `references/theme-workflow-and-cli.md` |
 | Checking the rendered storefront (manual and Playwright) | `references/storefront-testing.md` |
+
+## Store reviews, testing and fixing (the agent team)
+
+For store-level work, follow `references/store-review-workflow.md`:
+
+1. **Interview** the merchant about goals, customers, brand and constraints (`references/discovery-interview.md`). Use the host's structured question tool when it has one. Save the answers as `store-brief.md`.
+2. **Connect and baseline:** Admin data through a Shopify MCP connector or `shopify store auth` + `shopify store execute` (read-only), plus the two storefront scripts.
+3. **Run six specialist agents in parallel**, each with its own brief in `references/agent-briefs/`: store settings, catalog, device UI, customer journey and CRO, SEO/AEO/GEO, accessibility and performance. In Claude Code with this plugin they are installed as `shopify-engineering-master:<agent>` agents; elsewhere, start one subagent per brief or run them in sequence.
+4. **Merge** into one prioritized plan tied to the merchant's goal, and ask which fixes to make.
+5. **Fix on a duplicate theme only** (`agent-briefs/theme-fixer.md`), re-testing every fix; never publish without a clear yes.
+6. **Verify** with before and after numbers and screenshots.
+
+Scripts for this (Node 18+):
+
+| Script | What it does |
+| --- | --- |
+| `scripts/ux-device-matrix.mjs <url>` | Playwright run over 8 or 16 real device profiles: screenshots, overflow, tap targets, text size, images, overlays, add-to-cart position, lab LCP/CLS/TBT, console errors, optional axe-core (`--axe`), preview themes (`--theme`) |
+| `scripts/site-crawl.mjs <url>` | No-dependency crawl: robots.txt and AI crawlers, sitemaps, `/agents.md`, `/llms.txt`, `/.well-known/ucp`, titles, descriptions, canonicals, H1s, hreflang, Open Graph, JSON-LD validity and completeness, duplicates, thin content, question headings |
+| `scripts/validate-theme.mjs <theme-dir>` | Shopify Theme Check |
+| `scripts/check-theme-json.mjs <theme-dir>` | JSON template and section group validation against the theme's schemas |
 
 Working examples that pass Theme Check (a section with theme blocks, a block, product card and price snippets, SEO meta tags, a layout, locales and a JSON template) are in `assets/examples/`. Start from them instead of from memory.
 
@@ -120,4 +144,4 @@ Tell the user what changed (files and settings), how you verified it (commands a
 
 ## When to stop and ask
 
-Ask before: publishing or pushing to a live theme, deleting themes, sections or files, running Admin API mutations against a real store, changing checkout or payment behaviour, or replacing a merchant's customised JSON templates wholesale. For anything else that is quick to redo, make a sensible choice, say what you chose, and keep going.
+Ask before: changing any store data or settings found during an audit (audits are read-only), publishing or pushing to a live theme, deleting themes, sections or files, running Admin API mutations against a real store, changing checkout or payment behaviour, or replacing a merchant's customised JSON templates wholesale. For anything else that is quick to redo, make a sensible choice, say what you chose, and keep going.

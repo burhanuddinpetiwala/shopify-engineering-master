@@ -12,6 +12,8 @@ Theme Check proves the code is valid. Only the rendered page proves it works. Af
 
 ## Automated checks with Playwright
 
+The ready-made runner is `node <skill-dir>/scripts/ux-device-matrix.mjs <url>` (8 or 16 device profiles, screenshots, layout, touch, image, overlay, add-to-cart and lab speed checks, optional axe). Usage and how to review its output: `ux-device-testing.md`. The example below shows the technique for custom checks.
+
 Useful for audits, before/after comparisons and regression checks. Reconnaissance first (load the page, wait, look), then act.
 
 ```javascript

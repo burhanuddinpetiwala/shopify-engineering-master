@@ -1,5 +1,9 @@
 # Auditing a Shopify store
 
+For a full review with an interview, parallel specialist agents, a merged plan and a fix loop, follow `store-review-workflow.md`. This file is the quick, single-pass version.
+
+Fastest evidence: `node <skill-dir>/scripts/site-crawl.mjs <url>` (SEO, AEO, GEO, agent files) and `node <skill-dir>/scripts/ux-device-matrix.mjs <url> --axe` (devices, accessibility, lab speed). Admin-side checks and queries: `store-audit-admin.md`.
+
 Use this when asked to audit, review or "check" a store, a theme or a page. Measure before you judge, and rank findings by impact.
 
 ## Gather evidence

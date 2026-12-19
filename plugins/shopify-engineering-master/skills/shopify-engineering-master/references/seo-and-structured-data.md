@@ -114,7 +114,8 @@ AI assistants and AI search features read the same signals, with less patience f
 - Consistent product identifiers (SKU, GTIN/barcode, brand) in structured data and in the Merchant Center feed.
 - Fast, accessible pages: crawlers time out on slow pages too.
 - Don't block AI crawlers in `robots.txt` unless the merchant decides to; that is a business decision, not a theme default.
-- `llms.txt` is optional and no major search engine relies on it. Spend effort on server-rendered content and structured data first.
+- Current Shopify stores already serve `/agents.md`, `/llms.txt`, `/llms-full.txt` and `/.well-known/ucp` by default (overridable with `templates/agents.md.liquid` or `templates/llms.txt.liquid`). No major search engine ranks on `llms.txt`. Spend effort on server-rendered content and structured data first; see `aeo-geo-and-agentic-commerce.md` for the agent files, AI crawlers and answer-engine content.
+- To crawl a live store for all of this, run `node <skill-dir>/scripts/site-crawl.mjs <store-url>`.
 
 ## SEO audit order
 

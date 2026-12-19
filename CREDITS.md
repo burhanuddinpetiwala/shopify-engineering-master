@@ -23,6 +23,9 @@ No text, code or examples were copied from sources without an open-source licens
 | - | [Shopify/skeleton-theme](https://github.com/Shopify/skeleton-theme) `AGENTS.md` | Shopify theme license | Block-first developer preview conventions; used as a test theme |
 | - | [Shopify/horizon](https://github.com/Shopify/horizon), [Shopify/dawn](https://github.com/Shopify/dawn) | Shopify theme licenses | Used only as test themes for the scripts |
 | - | [@shopify/theme-check-node](https://github.com/Shopify/theme-tools) | MIT | Runtime dependency of `validate-theme.mjs` (installed on demand, not bundled) |
+| - | [Playwright](https://github.com/microsoft/playwright) | Apache-2.0 | Runtime dependency of `ux-device-matrix.mjs` (installed on demand, not bundled); its device descriptors define the phone and tablet profiles |
+| - | [axe-core](https://github.com/dequelabs/axe-core) | MPL-2.0 | Optional runtime dependency of `ux-device-matrix.mjs --axe` (installed on demand, not bundled) |
+| - | [Shopify CLI store commands](https://shopify.dev/docs/api/shopify-cli/store) and the Shopify AI Toolkit's store-execution guidance | MIT (toolkit) | Read-only Admin access route for store audits |
 
 ## Community Shopify skills
 
@@ -71,7 +74,8 @@ No text, code or examples were copied from sources without an open-source licens
 
 ## Authoritative references
 
-- Shopify developer documentation: https://shopify.dev (Liquid reference, theme architecture, performance best practices, accessibility, Theme Store requirements, Functions, UI extensions, Hydrogen, API versioning)
+- Shopify developer documentation: https://shopify.dev (Liquid reference, theme architecture, `agents.md.liquid` and `llms.txt.liquid` templates, robots.txt customization, access scopes, Shopify CLI, performance best practices, accessibility, Theme Store requirements, Functions, UI extensions, Hydrogen, API versioning)
+- Shopify Help Center: Agentic Storefronts
 - Google Search Central structured data documentation: https://developers.google.com/search/docs/appearance/structured-data
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - web.dev Core Web Vitals: https://web.dev/articles/vitals
